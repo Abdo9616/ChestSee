@@ -1,5 +1,5 @@
 plugins {
-    id "net.fabricmc.fabric-loom" version "1.17.2"
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
     id 'maven-publish'
 }
 
@@ -11,41 +11,39 @@ base {
 }
 
 repositories {
-    maven {
-        name = "Fabric"
-        url = "https://maven.fabricmc.net/"
-    }
-    maven {
-        name = "Modrinth"
-        url = "https://api.modrinth.com/maven"
-    }
     mavenCentral()
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-    include(implementation("me.lucko:fabric-permissions-api:0.7.0"))
+    minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
 }
 
 processResources {
     inputs.property "version", project.version
 
-    filesMatching("fabric.mod.json") {
+    filesMatching("META-INF/mods.toml") {
         expand "version": project.version
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+    it.options.release = 17
 }
 
 java {
     withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+minecraft {
+    mappings channel: 'official', version: project.minecraft_version
+    runs {
+        server {
+            workingDirectory project.file('run')
+            mods { chestsee { source sourceSets.main } }
+        }
+    }
 }
 
 jar {
@@ -53,6 +51,7 @@ jar {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
 }
+tasks.named('jar').configure { finalizedBy 'reobfJar' }
 
 publishing {
     publications {

@@ -11,13 +11,13 @@ Only the server needs the mod. Players can join with a vanilla client.
 - who broke a container
 - hoppers placed underneath a container
 
-Containers: chests, trapped chests, barrels, shulker boxes, hoppers, dispensers, droppers, crafters, furnaces, blast furnaces, smokers, brewing stands, chest and hopper minecarts and chest boats.
+Containers: chests, trapped chests, barrels, shulker boxes, hoppers, dispensers, droppers, furnaces, blast furnaces, smokers, brewing stands, chest and hopper minecarts and chest boats. Containers added by other mods are logged as `other`. Crafters are not present in Minecraft 1.20.1.
 
 Double chests are logged for both halves. For furnaces and brewing stands only what the player puts in or takes out is logged, not the smelting itself.
 
 ## Commands
 
-Commands need OP level 2, or the LuckPerms nodes below.
+Commands need OP level 2.
 
 | Command | What it does |
 |---------|--------------|
@@ -30,18 +30,16 @@ Everything also works from the server console and RCON.
 
 ## Permissions
 
-LuckPerms is optional. ChestSee uses the [fabric-permissions-api](https://github.com/lucko/fabric-permissions-api) and falls back to OP level 2 if no permission mod is installed.
+LuckPerms is optional. With LuckPerms installed, each command checks its own permission node. If LuckPerms is absent, commands require OP level 2.
 
-| Node | Access |
-|------|--------|
+| Node | Command |
+|------|---------|
 | `chestsee.inspect` | `/chestsee inspect` |
 | `chestsee.lookup` | `/chestsee lookup` |
 | `chestsee.player` | `/chestsee player` |
 | `chestsee.reload` | `/chestsee reload` |
 
-```
-/lp group moderator permission set chestsee.lookup true
-```
+For example, grant lookup access to moderators with `/lp group moderator permission set chestsee.lookup true`.
 
 ## Where the logs are
 
@@ -84,7 +82,6 @@ Minecarts and boats move around, so their files are named after the entity UUID 
     "hopper": true,
     "dispenser": true,
     "dropper": true,
-    "crafter": true,
     "furnace": true,
     "brewing_stand": true,
     "minecart": true,
@@ -104,28 +101,17 @@ Minecarts and boats move around, so their files are named after the entity UUID 
 
 ## Installation
 
-1. Install [Fabric Loader](https://fabricmc.net/use/) and [Fabric API](https://modrinth.com/mod/fabric-api) on your server.
+1. Install Minecraft Forge 47.x for Minecraft 1.20.1 on your server.
 2. Download ChestSee for your Minecraft version from [Modrinth](https://modrinth.com/mod/chestsee-chestlogger).
 3. Put the jar into the `mods` folder and restart the server.
 
 ## Versions
 
-Every Minecraft version has its own branch:
+This port targets Minecraft 1.20.1:
 
-| Minecraft | Branch |
+| Minecraft | Loader |
 |-----------|--------|
-| 26.3 | `main` |
-| 26.2 | `mc/26.2` |
-| 26.1.2 | `mc/26.1.2` |
-| 26.1.1 | `mc/26.1.1` |
-| 26.1 | `mc/26.1` |
-| 1.21.11 | `mc/1.21.11` |
-| 1.21.10 | `mc/1.21.10` |
-| 1.21.9 | `mc/1.21.9` |
-| 1.21.8 | `mc/1.21.8` |
-| 1.21.7 | `mc/1.21.7` |
-| 1.21.4 | `mc/1.21.4` |
-| 1.21.1 | `mc/1.21.1` |
+| 1.20.1 | Forge 47.x |
 
 ## Building
 
@@ -133,7 +119,7 @@ Every Minecraft version has its own branch:
 ./gradlew build
 ```
 
-The jar ends up in `build/libs`. 26.x needs Java 25, 1.21.x needs Java 21.
+The jar ends up in `build/libs`. The mod targets Java 17; run Gradle with JDK 21 or another JDK supported by the Gradle wrapper.
 
 ## License
 

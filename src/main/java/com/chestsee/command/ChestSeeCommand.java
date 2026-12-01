@@ -110,7 +110,7 @@ public class ChestSeeCommand
 		}
 
 		String title = files.size() == 1 ? files.get(0).getFileName().toString().replace(".txt", "") : where;
-		String command = "/chestsee lookup " + where + " %d " + level.dimension().identifier();
+		String command = "/chestsee lookup " + where + " %d " + level.dimension().location();
 		sendPage(source, title + " (" + dim + ")", "No log entries for " + where + " (" + dim + ").", lines, page, command);
 	}
 
@@ -231,8 +231,8 @@ public class ChestSeeCommand
 		{
 			MutableComponent label = Component.literal(line.label() + " ").withStyle(ChatFormatting.AQUA);
 			if(line.click() != null)
-				label = label.withStyle(style -> style.withClickEvent(new ClickEvent.RunCommand(line.click()))
-					.withHoverEvent(new HoverEvent.ShowText(Component.literal("Show this container's log"))));
+				label = label.withStyle(style -> style.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, line.click()))
+					.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Show this container's log"))));
 			text.append(label);
 		}
 		text.append(Component.literal(entry.player() + " ").withStyle(ChatFormatting.YELLOW));
@@ -254,7 +254,7 @@ public class ChestSeeCommand
 	private static MutableComponent button(String text, String command)
 	{
 		return Component.literal(text).withStyle(style -> style.withColor(ChatFormatting.AQUA)
-			.withClickEvent(new ClickEvent.RunCommand(command)));
+			.withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, command)));
 	}
 
 	private static MutableComponent prefix()

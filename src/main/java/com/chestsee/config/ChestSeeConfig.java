@@ -29,7 +29,7 @@ public class ChestSeeConfig
 	private static Map<String, Boolean> defaultContainers()
 	{
 		Map<String, Boolean> map = new LinkedHashMap<>();
-		for(String type : List.of("chest", "barrel", "shulker_box", "hopper", "dispenser", "dropper", "crafter",
+		for(String type : List.of("chest", "barrel", "shulker_box", "hopper", "dispenser", "dropper",
 				"furnace", "brewing_stand", "minecart", "chest_boat", "other"))
 			map.put(type, true);
 		return map;
